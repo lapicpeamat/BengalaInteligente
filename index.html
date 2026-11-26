@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110d">
+  <title>Visão Assistiva - Protótipo Escolar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="overlay"></canvas>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <strong>VISÃO ASSISTIVA</strong>
+        <small>PROTÓTIPO EXPERIMENTAL</small>
+      </div>
+    </div>
+    <button id="startButton" class="start-button" type="button">
+      <span class="button-dot"></span>
+      <span id="startLabel">Iniciar</span>
+    </button>
+  </header>
+
+  <main class="dashboard">
+    <section class="zone-card glass" aria-label="Mapa das zonas">
+      <div class="zone-heading">
+        <span>Mapa de caminho</span>
+        <span id="systemStatus" class="status-chip">Aguardando</span>
+      </div>
+      <div class="radar">
+        <div class="radar-grid"></div>
+        <div id="zoneLeft" class="zone zone-left"><span>ESQUERDA</span><b id="leftLevel">--</b></div>
+        <div id="zoneCenter" class="zone zone-center"><span>FRENTE</span><b id="centerLevel">--</b></div>
+        <div id="zoneRight" class="zone zone-right"><span>DIREITA</span><b id="rightLevel">--</b></div>
+        <div class="person-marker" aria-label="Sua posição"></div>
+      </div>
+    </section>
+
+    <section class="alert-card glass" id="alertCard">
+      <div class="alert-icon" aria-hidden="true">
+        <span id="alertIcon">●</span>
+      </div>
+      <div class="alert-content">
+        <span id="alertEyebrow">Caminho</span>
+        <h1 id="alertTitle">Aguardando detecção</h1>
+        <p id="alertDetail">Toque em Iniciar para ativar a câmera.</p>
+      </div>
+    </section>
+
+    <section class="metrics glass" aria-label="Métricas do obstáculo">
+      <article class="metric metric-main">
+        <span>Objeto rastreado</span>
+        <strong id="objectValue">-</strong>
+      </article>
+      <article class="metric">
+        <span>Distância aprox.</span>
+        <strong id="distanceValue">-</strong>
+      </article>
+      <article class="metric">
+        <span>Passos aprox.</span>
+        <strong id="stepsValue">-</strong>
+      </article>
+      <article class="metric">
+        <span>Aproximação</span>
+        <strong id="speedValue">-</strong>
+      </article>
+      <article class="metric">
+        <span>Tempo estimado</span>
+        <strong id="etaValue">-</strong>
+      </article>
+      <article class="metric">
+        <span>Confiança</span>
+        <strong id="confidenceValue">-</strong>
+      </article>
+    </section>
+
+    <section class="controls glass">
+      <label for="stepInput">
+        <span>Tamanho do passo</span>
+        <strong><input id="stepInput" type="number" value="0.70" min="0.20" max="1.50" step="0.01" inputmode="decimal"> m</strong>
+      </label>
+      <div class="control-actions">
+        <button id="diagnosticButton" class="small-button" type="button">Diagnóstico</button>
+        <button id="muteButton" class="small-button" type="button">Som ligado</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="safety-note">
+    Estimativas experimentais. Não substitui bengala ou apoio profissional.
+  </div>
+
+  <div id="diagnosticPanel" class="diagnostic-panel glass" hidden>
+    <strong>Detecções brutas</strong>
+    <div id="diagnosticList"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
